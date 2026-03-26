@@ -1,0 +1,26 @@
+<view class="page">
+  <image class="bg" src="/assets/images/login-bg.jpg" mode="aspectFill" />
+  <view class="panel">
+    <view class="title">众里寻它</view>
+    <view class="subtitle">校园失物招领</view>
+    <view class="tabs">
+      <view class="t {{tab===0?'on':''}}" data-t="0" bindtap="switchTab">微信登录</view>
+      <view class="t {{tab===1?'on':''}}" data-t="1" bindtap="switchTab">账号登录</view>
+    </view>
+
+    <block wx:if="{{tab===0}}">
+      <button class="btn wx-green" type="primary" bindtap="goWxProfile">微信一键登录</button>
+    </block>
+
+    <block wx:else>
+      <input class="ipt" placeholder="账号（4-32位字母数字或中文）" value="{{account}}" data-k="account" bindinput="input" />
+      <view class="pwd-row">
+        <input class="ipt pwd-input" type="text" password="{{!showPassword}}" placeholder="密码（8-32位，含字母和数字）" value="{{password}}" data-k="password" bindinput="input" />
+        <text class="eye" data-k="showPassword" bindtap="togglePwd">{{showPassword ? '👀' : '🙈'}}</text>
+      </view>
+      <navigator class="forgot-link" url="/pages/login/forgot/forgot">忘记密码</navigator>
+      <button class="btn login-btn" type="primary" bindtap="loginAccount">登录</button>
+      <button class="btn plain" bindtap="goRegister">注册账号</button>
+    </block>
+  </view>
+</view>

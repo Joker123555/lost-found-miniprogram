@@ -1,0 +1,26 @@
+<view class="message-page">
+  <block wx:if="{{!navLoading}}">
+    <view wx:for="{{list}}" wx:key="sessionId" class="card" data-id="{{item.sessionId}}" data-nickname="{{item.nickname}}" bindtap="openChat">
+      <image wx:if="{{item.avatarUrl}}" class="avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar avatar-ph">👤</view>
+      <view class="body">
+        <view class="row1">
+          <view class="t">{{item.nickname || '用户'}}</view>
+          <view class="time">{{item.lastTimeText}}</view>
+        </view>
+        <view class="row2">
+          <view class="s">{{item.lastMessage}}</view>
+          <view wx:if="{{item.unread>0}}" class="badge">{{item.unread > 99 ? '99+' : item.unread}}</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{!list.length}}" class="empty">暂无会话</view>
+  </block>
+
+  <view wx:if="{{navLoading}}" class="page-loading-mask" catchtouchmove="absorbTouchMove">
+    <view class="page-loading-inner">
+      <view class="page-loading-spin"></view>
+      <text class="page-loading-text">加载中</text>
+    </view>
+  </view>
+</view>

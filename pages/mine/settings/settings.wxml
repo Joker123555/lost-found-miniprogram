@@ -1,0 +1,5 @@
+<view class="page">
+  <view class="row">版本 <text class="muted">{{appVersion}}</text></view>
+  <button class="btn cache-btn" bindtap="clearLocalCache">清理本地缓存</button>
+  <button class="btn logout-btn" bindtap="logout">退出登录</button>
+</view>

@@ -1,0 +1,185 @@
+.page-publish {
+  padding-top: 24rpx;
+  padding-bottom: 48rpx;
+}
+
+.field {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: 0 24rpx 24rpx;
+  gap: 16rpx;
+}
+
+.field--top {
+  align-items: flex-start;
+}
+
+.field--top .label {
+  padding-top: 20rpx;
+}
+
+.label {
+  flex-shrink: 0;
+  width: 152rpx;
+  font-size: 28rpx;
+  color: #303133;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.field > picker {
+  flex: 1;
+  min-width: 0;
+}
+
+.field picker .input-box {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.field > input,
+.field > textarea,
+.field > .input-box,
+.field > .time-row {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 单行输入：高度足够显示完整占位符（各端默认行高易裁切） */
+.field > input {
+  min-height: 75rpx;
+  height: 75rpx;
+  padding: 0 24rpx;
+  line-height: 44rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.input-box {
+  min-height: 75rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  line-height: 44rpx;
+  color: #303133;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.input-box.muted {
+  color: #909399;
+}
+
+.textarea,
+textarea.input-box {
+  display: block;
+  min-height: 200rpx;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24rpx;
+  line-height: 44rpx;
+  font-size: 28rpx;
+}
+
+.field--imgs {
+  align-items: flex-start;
+}
+
+.field--imgs .label {
+  padding-top: 8rpx;
+}
+
+.field--imgs .imgs {
+  flex: 1;
+  min-width: 0;
+}
+
+.time-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 16rpx;
+  width: 100%;
+}
+
+.time-row picker {
+  flex: 1;
+  min-width: 0;
+}
+
+.time-cell {
+  min-height: 75rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 44rpx;
+}
+
+.imgs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12rpx;
+  padding: 0;
+}
+
+.img-wrap {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+}
+
+.im {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  display: block;
+}
+
+.img-del {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 46rpx;
+  text-align: center;
+  font-size: 40rpx;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 0 8rpx 0 16rpx;
+}
+
+.img-add {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  border: 2rpx dashed #dcdfe6;
+  background: #fafafa;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-add:active {
+  background: #f0f2f5;
+}
+
+.img-add-icon {
+  width: 96rpx;
+  height: 96rpx;
+}
+
+.submit-btn {
+  margin: 24rpx 48rpx 0;
+}

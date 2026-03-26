@@ -1,0 +1,80 @@
+<view class="page">
+
+  <block wx:if="{{!(navLoading || contactLoading)}}">
+
+    <view class="search-row">
+
+      <input class="search-input" placeholder="请输入关键词" value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" bindconfirm="onSearch" />
+
+      <button class="search-btn" size="mini" bindtap="onSearch">搜索</button>
+
+      <picker wx:if="{{categoryOptions.length}}" class="filter-picker" mode="selector" range="{{categoryOptions}}" range-key="name" value="{{categoryIndex}}" bindchange="pickCategory">
+
+        <view class="filter-btn">{{categoryName}}</view>
+
+      </picker>
+
+      <view wx:else class="filter-btn filter-btn--muted">类型</view>
+
+    </view>
+
+
+
+    <block wx:for="{{list}}" wx:key="id">
+
+      <view class="item-card">
+
+        <image wx:if="{{item.coverUrl}}" class="thumb" src="{{item.coverUrl}}" mode="aspectFill" />
+
+        <view wx:else class="thumb thumb-ph" />
+
+        <view class="item-body">
+
+          <view class="item-title">{{item.title}}</view>
+
+          <view class="item-meta" wx:if="{{type===1}}">拾得时间：{{item.happenedAt}}</view>
+
+          <view class="item-meta" wx:if="{{type===1}}">拾得地点：{{item.location}}</view>
+
+          <view class="item-meta" wx:if="{{type===0}}">丢失时间：{{item.happenedAt}}</view>
+
+          <view class="item-meta" wx:if="{{type===0}}">丢失地点：{{item.location}}</view>
+
+          <view class="item-actions">
+
+            <button class="btn-contact" size="mini" catchtap="contact" data-uid="{{item.userId}}">联系TA</button>
+
+            <button class="btn-detail" size="mini" catchtap="goDetail" data-id="{{item.id}}">详情</button>
+
+          </view>
+
+        </view>
+
+      </view>
+
+      <view class="divider" wx:if="{{index < list.length - 1}}" />
+
+    </block>
+
+    <view wx:if="{{!list.length && !loading}}" class="empty">暂无数据</view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  </block>
+
+
+
+  <view wx:if="{{navLoading || contactLoading}}" class="page-loading-mask" catchtouchmove="absorbTouchMove">
+
+    <view class="page-loading-inner">
+
+      <view class="page-loading-spin"></view>
+
+      <text class="page-loading-text">加载中</text>
+
+    </view>
+
+  </view>
+
+</view>
+

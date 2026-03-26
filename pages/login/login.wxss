@@ -1,0 +1,112 @@
+.page {
+  min-height: 100vh;
+  position: relative;
+  padding: 110rpx 36rpx 0;
+  box-sizing: border-box;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 40rpx 34rpx;
+}
+
+.title {
+  font-size: 50rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #909399;
+  text-align: center;
+  margin-bottom: 34rpx;
+}
+
+.tabs {
+  display: flex;
+  gap: 14rpx;
+  margin-bottom: 26rpx;
+}
+
+.t {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 14rpx;
+  background: #f1f2f5;
+  color: #666;
+  font-size: 28rpx;
+}
+
+.t.on {
+  background: #2f85f5;
+  color: #fff;
+}
+
+.ipt {
+  background: #fff;
+  border-radius: 999rpx;
+  padding: 20rpx 28rpx;
+  margin-bottom: 18rpx;
+}
+.pwd-row {
+  position: relative;
+}
+.pwd-input {
+  padding-right: 84rpx;
+}
+.eye {
+  position: absolute;
+  right: 44rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #909399;
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.forgot-link {
+  color: #2f85f5;
+  font-size: 24rpx;
+  margin: 4rpx 0 10rpx;
+  display: inline-block;
+}
+
+.btn {
+  border-radius: 999rpx;
+  margin-top: 18rpx;
+}
+
+.login-btn {
+  background: #2f85f5 !important;
+  color: #fff !important;
+}
+
+.plain {
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+.wx-auth-hint {
+  font-size: 26rpx;
+  color: #606266;
+  margin-bottom: 20rpx;
+}
+
+.wx-green {
+  background: #07c160 !important;
+  color: #fff !important;
+}

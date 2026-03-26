@@ -1,0 +1,55 @@
+<view class="page-mine">
+  <view class="profile-card" wx:if="{{me}}">
+    <image wx:if="{{me.avatarUrl}}" class="avatar" src="{{me.avatarUrl}}" mode="aspectFill" binderror="onAvatarErr" />
+    <view wx:else class="avatar avatar-placeholder">👤</view>
+    <view class="profile-text">
+      <view class="nickname">{{me.nickname || '微信用户'}}</view>
+      <view class="role-tag">{{me.role == 1 ? '管理员' : '用户'}}</view>
+    </view>
+  </view>
+
+  <view class="profile-card guest" wx:else bindtap="login">
+    <view class="avatar avatar-placeholder">?</view>
+    <view class="profile-text">
+      <view class="nickname">点击登录</view>
+      <view class="role-tag">未登录</view>
+    </view>
+  </view>
+
+  <view class="grid" wx:if="{{me}}">
+    <view class="grid-item" bindtap="goProfile">
+      <text class="grid-icon">👤</text>
+      <text class="grid-label">我的信息</text>
+    </view>
+    <view class="grid-item" bindtap="goPassword">
+      <text class="grid-icon">✏️</text>
+      <text class="grid-label">修改密码</text>
+    </view>
+    <view class="grid-item" bindtap="goFeedback">
+      <text class="grid-icon">📋</text>
+      <text class="grid-label">意见反馈</text>
+    </view>
+    <view class="grid-item" bindtap="announce">
+      <text class="grid-icon">🔔</text>
+      <text class="grid-label">公告通知</text>
+    </view>
+    <view class="grid-item" bindtap="goMyLost">
+      <view class="grid-icon-wrap">
+        <text class="grid-icon">🛍️</text>
+        <view wx:if="{{pendingLost > 0}}" class="grid-badge">{{pendingLost > 9 ? '9+' : pendingLost}}</view>
+      </view>
+      <text class="grid-label">我的寻物启事</text>
+    </view>
+    <view class="grid-item" bindtap="goMyFound">
+      <view class="grid-icon-wrap">
+        <text class="grid-icon">🕐</text>
+        <view wx:if="{{pendingFound > 0}}" class="grid-badge">{{pendingFound > 9 ? '9+' : pendingFound}}</view>
+      </view>
+      <text class="grid-label">我的失物招领</text>
+    </view>
+    <view class="grid-item" bindtap="goSettings">
+      <text class="grid-icon">⚙️</text>
+      <text class="grid-label">应用设置</text>
+    </view>
+  </view>
+</view>

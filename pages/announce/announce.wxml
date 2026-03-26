@@ -1,0 +1,36 @@
+<view class="announce-root">
+  <block wx:if="{{!navLoading}}">
+    <view wx:if="{{!isDetail}}">
+      <view class="list-card" wx:for="{{list}}" wx:key="id">
+        <view class="list-main">
+          <view class="list-title">{{item.title}}</view>
+          <view class="list-time">{{item._time}}</view>
+        </view>
+        <button class="detail-btn" size="mini" data-id="{{item.id}}" bindtap="goDetail">详情</button>
+      </view>
+    </view>
+
+    <!-- 与公告详情一致：系统导航栏固定，仅内容区白底遮罩 + 数据就绪后再渲染 -->
+    <view wx:if="{{isDetail && detailLoading}}" class="page-loading-mask" catchtouchmove="absorbTouchMove">
+      <view class="page-loading-inner">
+        <view class="page-loading-spin"></view>
+        <text class="page-loading-text">加载中</text>
+      </view>
+    </view>
+
+    <view wx:if="{{isDetail && detail}}" class="detail-page">
+      <view class="detail-header">
+        <view class="detail-title">{{detail.title}}</view>
+        <view class="detail-time">{{detail._time}}</view>
+      </view>
+      <view class="detail-content">{{detail.content}}</view>
+    </view>
+  </block>
+
+  <view wx:if="{{navLoading}}" class="page-loading-mask" catchtouchmove="absorbTouchMove">
+    <view class="page-loading-inner">
+      <view class="page-loading-spin"></view>
+      <text class="page-loading-text">加载中</text>
+    </view>
+  </view>
+</view>

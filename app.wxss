@@ -1,0 +1,69 @@
+page {
+  background: #f5f6f8;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.btn-primary {
+  background: #1677ff;
+  color: #fff;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 16rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 全屏加载：白底 + 转圈 + 文案（z-index 取大值，仍无法盖住已挂载的原生 button/input，需配合 wxml 卸载下层） */
+.page-loading-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.page-loading-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28rpx;
+}
+
+.page-loading-spin {
+  width: 64rpx;
+  height: 64rpx;
+  border: 5rpx solid #ebeef5;
+  border-top-color: #1677ff;
+  border-radius: 50%;
+  animation: page-loading-rotate 0.75s linear infinite;
+}
+
+@keyframes page-loading-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page-loading-text {
+  font-size: 28rpx;
+  color: #909399;
+}
+
+/* 详情页：规避原生 button 浮层盖在遮罩之上，配合 wxml 在 loading 时不渲染底部栏 */
+.page-loading-mask--detail {
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}

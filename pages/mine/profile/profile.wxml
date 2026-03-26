@@ -1,0 +1,29 @@
+<view class="page" wx:if="{{me}}">
+  <view class="card" wx:if="{{me.account}}">
+    <view class="row">
+      <text class="label">登录账号</text>
+      <text class="val">{{me.account}}</text>
+    </view>
+  </view>
+  <form bindsubmit="onProfileSaveSubmit">
+    <view class="card edit">
+      <view class="label-row">头像</view>
+      <button class="avatar-btn" open-type="chooseAvatar" hover-class="none" bindchooseavatar="onChooseAvatar">
+        <image class="avatar-img" hidden="{{!avatarPreview}}" src="{{avatarPreview}}" mode="aspectFill" />
+        <text class="avatar-ph" hidden="{{!!avatarPreview}}">点选头像</text>
+      </button>
+      <view class="label-row">昵称</view>
+      <input
+        class="nick-input"
+        name="nickname"
+        type="nickname"
+        placeholder="微信昵称（可选用当前账号昵称）"
+        model:value="{{wxNickname}}"
+        bindinput="onNicknameInput"
+        bindblur="onNicknameBlur"
+        bindconfirm="onNicknameConfirm"
+      />
+    </view>
+    <button class="btn" type="primary" form-type="submit">保存资料</button>
+  </form>
+</view>

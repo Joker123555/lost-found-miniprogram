@@ -1,0 +1,32 @@
+.wrap {
+  padding: 48rpx;
+}
+
+input {
+  background: #fff;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  border-radius: 8rpx;
+}
+
+.pwd-row {
+  position: relative;
+}
+
+.pwd-input {
+  padding-right: 84rpx;
+}
+
+.eye {
+  position: absolute;
+  right: 40rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #909399;
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.btn {
+  margin-top: 24rpx;
+}

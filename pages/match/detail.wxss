@@ -1,0 +1,96 @@
+.match-detail-page {
+  padding: 18rpx 24rpx 24rpx;
+}
+
+.summary {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 22rpx 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.summary-score {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #1677ff;
+}
+
+.summary-tip {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #909399;
+  line-height: 1.6;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 22rpx 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.h {
+  font-weight: 700;
+  color: #303133;
+  margin-bottom: 14rpx;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 999rpx;
+  background: #f2f6fc;
+  flex-shrink: 0;
+}
+
+.user-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #303133;
+}
+
+.title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #303133;
+  line-height: 1.3;
+}
+
+.meta {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #909399;
+}
+
+.desc {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  color: #606266;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.img-strip {
+  margin-top: 14rpx;
+  white-space: nowrap;
+}
+
+.img {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 12rpx;
+  background: #f2f6fc;
+  margin-right: 12rpx;
+  display: inline-block;
+}
+
+.btn-contact {
+  margin-top: 18rpx;
+}

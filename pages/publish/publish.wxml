@@ -1,0 +1,61 @@
+<view class="page-publish">
+  <view class="field">
+    <view class="label">分类</view>
+    <picker wx:if="{{categoryOptions.length}}" mode="selector" range="{{categoryOptions}}" range-key="name" value="{{categoryIndex}}" bindchange="pickCat">
+      <view class="input-box">{{categoryName || '请选择'}}</view>
+    </picker>
+    <view wx:else class="input-box muted">分类加载中…</view>
+  </view>
+
+  <view class="field">
+    <view class="label">物品名称</view>
+    <input class="input-box" value="{{title}}" placeholder="请输入物品名称" data-k="title" bindinput="input" />
+  </view>
+
+  <view class="field">
+    <view class="label">地点</view>
+    <input class="input-box" value="{{location}}" placeholder="{{type===0?'请输入丢失的地点':'请输入拾到的地点'}}" data-k="location" bindinput="input" />
+  </view>
+
+  <view class="field">
+    <view class="label">时间</view>
+    <view class="time-row">
+      <picker mode="date" value="{{happenedDate}}" start="2020-01-01" end="2035-12-31" bindchange="onPickDate">
+        <view class="input-box time-cell">{{happenedDate || '选择日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{happenedTime}}" bindchange="onPickTime">
+        <view class="input-box time-cell">{{happenedTime || '选择时间'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="field field--top">
+    <view class="label">描述</view>
+    <textarea class="input-box textarea" value="{{description}}" placeholder="请描述物品特征、颜色等" data-k="description" bindinput="input" />
+  </view>
+
+  <view class="field">
+    <view class="label">联系人</view>
+    <input class="input-box" value="{{contactName}}" placeholder="请输入联系人姓名" data-k="contactName" bindinput="input" />
+  </view>
+
+  <view class="field">
+    <view class="label">联系方式</view>
+    <input class="input-box" value="{{contactPhone}}" placeholder="请输入手机号或其他联系方式" data-k="contactPhone" bindinput="input" />
+  </view>
+
+  <view class="field field--imgs">
+    <view class="label">图片</view>
+    <view class="imgs">
+      <view class="img-wrap" wx:for="{{images}}" wx:key="url">
+        <image src="{{item.url}}" class="im" mode="aspectFill" />
+        <view class="img-del" catchtap="removeImg" data-index="{{index}}">×</view>
+      </view>
+      <view wx:if="{{images.length < 6}}" class="img-add" bindtap="pickImg">
+        <image class="img-add-icon" src="/assets/icons/upload-add.svg" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <button class="submit-btn" type="primary" bindtap="submit">{{isEdit ? '保存修改' : '提交审核'}}</button>
+</view>

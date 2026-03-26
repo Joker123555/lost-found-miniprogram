@@ -1,0 +1,33 @@
+<!-- 与公告详情一致：detailLoading 时仅渲染导航栏下整块白底遮罩，不挂载列表与输入区（避免原生 input 穿透） -->
+<view class="chat-page">
+  <view wx:if="{{detailLoading}}" class="page-loading-mask" catchtouchmove="absorbTouchMove">
+    <view class="page-loading-inner">
+      <view class="page-loading-spin"></view>
+      <text class="page-loading-text">加载中</text>
+    </view>
+  </view>
+
+  <block wx:if="{{!detailLoading}}">
+    <view class="chat-main">
+      <scroll-view scroll-y class="box" scroll-into-view="{{scrollIntoViewId}}">
+        <view wx:for="{{msgs}}" wx:key="id" id="{{item._viewId}}">
+          <view class="msg-time">{{item._time}}</view>
+          <view class="msg-row {{item._mine ? 'mine' : 'other'}}">
+            <image wx:if="{{item._mine ? myAvatarUrl : otherAvatarUrl}}" class="avatar avatar-img" src="{{item._mine ? myAvatarUrl : otherAvatarUrl}}" mode="aspectFill" />
+            <view wx:else class="avatar">👤</view>
+            <view wx:if="{{item._isImage}}" class="bubble bubble-img-wrap {{item._mine ? 'bubble-mine' : 'bubble-other'}}">
+              <image class="msg-img" src="{{item._imageUrl}}" mode="aspectFill" data-url="{{item._imageUrl}}" bindtap="previewMsgImage" />
+            </view>
+            <view wx:else class="bubble {{item._mine ? 'bubble-mine' : 'bubble-other'}}">{{item.content}}</view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="input-bar">
+        <view class="tool-btn" bindtap="toggleVoiceInput">{{recognizing ? '停' : '🔊'}}</view>
+        <input value="{{text}}" bindinput="input" placeholder="说点什么" confirm-type="send" bindconfirm="send" />
+        <image class="tool-icon" src="/assets/icons/upload-add.svg" mode="aspectFit" bindtap="sendImage" />
+        <view class="btn-send" bindtap="send">发送</view>
+      </view>
+    </view>
+  </block>
+</view>

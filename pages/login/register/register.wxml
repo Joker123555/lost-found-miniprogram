@@ -1,0 +1,9 @@
+<view class="wrap">
+  <input placeholder="账号（4-32位字母数字或中文）" data-k="account" bindinput="input" />
+  <input placeholder="昵称（必填）" data-k="nickname" bindinput="input" />
+  <view class="pwd-row">
+    <input class="pwd-input" type="text" password="{{!showPassword}}" placeholder="密码（8-32位，含字母和数字）" data-k="password" bindinput="input" />
+    <text class="eye" data-k="showPassword" bindtap="togglePwd">{{showPassword ? '👀' : '🙈'}}</text>
+  </view>
+  <button class="btn" type="primary" bindtap="submit">注册并登录</button>
+</view>

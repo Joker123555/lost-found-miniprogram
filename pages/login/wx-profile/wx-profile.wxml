@@ -1,0 +1,42 @@
+<view class="page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="top-bar">
+    <text class="close-txt" bindtap="onDeny">关闭</text>
+  </view>
+
+  <view class="app-line">
+    <view class="app-icon" />
+    <text class="app-use">众里寻它 申请使用</text>
+  </view>
+
+  <view class="hero-title">你的昵称、头像</view>
+  <view class="hero-sub">你可以选择不同的昵称、头像登录</view>
+
+  <view class="list-scroll">
+    <view class="profile-row">
+      <button class="p-avatar-btn" open-type="chooseAvatar" hover-class="none" bindchooseavatar="onChooseAvatar">
+        <image class="p-avatar" hidden="{{!avatarPreview}}" src="{{avatarPreview}}" mode="aspectFill" />
+        <text class="p-avatar-ph" hidden="{{!!avatarPreview}}">👤</text>
+      </button>
+      <view class="p-mid">
+        <input
+          id="wxNicknameInput"
+          class="nick-field"
+          type="nickname"
+          placeholder="微信用户"
+          model:value="{{wxNickname}}"
+          bindinput="onNicknameInput"
+          bindblur="onNicknameBlur"
+          bindconfirm="onNicknameConfirm"
+        />
+        <text class="p-sub">微信昵称头像</text>
+      </view>
+      <text class="p-check" wx:if="{{profileReady}}">✓</text>
+    </view>
+    <view class="row-tip">轻点头像选择头像，在上方输入昵称（可用「用微信昵称」）</view>
+  </view>
+
+  <view class="footer safe-bottom">
+    <button class="btn-allow" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onAllow">允许</button>
+    <button class="btn-deny" disabled="{{submitting}}" bindtap="onDeny">拒绝</button>
+  </view>
+</view>

@@ -1,0 +1,157 @@
+page {
+  height: 100%;
+  overflow: hidden;
+}
+
+.chat-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.chat-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 仅中间区域滚动：flex 子项高度受约束，scroll-view 才能 scroll-y */
+.box {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  padding: 20rpx 20rpx 12rpx;
+  box-sizing: border-box;
+  background: #f5f6f8;
+}
+
+.msg-time {
+  text-align: center;
+  color: #999;
+  font-size: 22rpx;
+  margin: 10rpx 0 12rpx;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+  gap: 12rpx;
+}
+
+.msg-row.mine {
+  justify-content: flex-end;
+}
+
+.msg-row.mine .avatar {
+  order: 2;
+}
+
+.msg-row.mine .bubble {
+  order: 1;
+}
+
+.avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #e4e7ed;
+  color: #909399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-img {
+  display: block;
+  padding: 0;
+  background: #e4e7ed;
+}
+
+.bubble {
+  max-width: 66%;
+  padding: 16rpx 18rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.bubble-img-wrap {
+  padding: 8rpx;
+}
+
+.msg-img {
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 10rpx;
+  display: block;
+}
+
+.bubble-other {
+  background: #ffffff;
+  color: #303133;
+}
+
+.bubble-mine {
+  background: #95ec69;
+  color: #203020;
+}
+
+.input-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 12rpx 16rpx calc(12rpx + env(safe-area-inset-bottom));
+  gap: 12rpx;
+  background: #fff;
+  border-top: 1rpx solid #ebeef5;
+  box-sizing: border-box;
+}
+.input-bar input {
+  flex: 1;
+  height: 68rpx;
+  border: 1rpx solid #e4e7ed;
+  border-radius: 10rpx;
+  padding: 0 16rpx;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.tool-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  border: 1rpx solid #dcdfe6;
+  color: #606266;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.tool-icon {
+  width: 48rpx;
+  height: 48rpx;
+  flex-shrink: 0;
+}
+
+.btn-send {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #07c160;
+  color: #fff;
+  border-radius: 8rpx;
+  height: 68rpx;
+  min-width: 120rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+}

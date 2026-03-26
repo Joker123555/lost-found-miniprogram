@@ -1,0 +1,47 @@
+<view class="match-detail-page">
+  <view wx:if="{{pageLoading}}" class="page-loading-mask" catchtouchmove="absorbTouchMove">
+    <view class="page-loading-inner">
+      <view class="page-loading-spin"></view>
+      <text class="page-loading-text">加载中</text>
+    </view>
+  </view>
+
+  <block wx:if="{{!pageLoading && !contactLoading}}">
+    <view class="summary">
+      <view class="summary-score">匹配度 {{score}}%</view>
+      <view class="summary-tip">联系方式不直接展示，可通过内置聊天联系对方</view>
+    </view>
+
+    <view class="card">
+      <view class="h">我的信息</view>
+      <view class="title">{{selfItem.title || '—'}}</view>
+      <view class="meta">{{selfItem._typeText}} · {{selfItem.categoryName}} · {{selfItem.location}}</view>
+      <view class="desc">{{selfItem.description || '—'}}</view>
+      <scroll-view wx:if="{{selfItem.images && selfItem.images.length}}" scroll-x class="img-strip">
+        <image class="img" wx:for="{{selfItem.images}}" wx:key="*this" src="{{item}}" mode="aspectFill" />
+      </scroll-view>
+    </view>
+
+    <view class="card">
+      <view class="h">对方信息</view>
+      <view class="user-row">
+        <image wx:if="{{otherUser.avatarUrl}}" class="avatar" src="{{otherUser.avatarUrl}}" mode="aspectFill" />
+        <view class="user-name">{{otherUser.nickname || '用户'}}</view>
+      </view>
+      <view class="title">{{otherItem.title || '—'}}</view>
+      <view class="meta">{{otherItem._typeText}} · {{otherItem.categoryName}} · {{otherItem.location}}</view>
+      <view class="desc">{{otherItem.description || '—'}}</view>
+      <scroll-view wx:if="{{otherItem.images && otherItem.images.length}}" scroll-x class="img-strip">
+        <image class="img" wx:for="{{otherItem.images}}" wx:key="*this" src="{{item}}" mode="aspectFill" />
+      </scroll-view>
+      <button type="primary" bindtap="contact" class="btn-contact">联系TA</button>
+    </view>
+  </block>
+
+  <view wx:if="{{!pageLoading && contactLoading}}" class="page-loading-mask" catchtouchmove="absorbTouchMove">
+    <view class="page-loading-inner">
+      <view class="page-loading-spin"></view>
+      <text class="page-loading-text">加载中</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+<view class="wrap">
+  <view class="hint">向已注册的登录账号发送验证码（开发环境验证码见后端控制台）</view>
+  <input placeholder="账号" data-k="account" bindinput="input" />
+  <view class="row">
+    <input class="flex1" placeholder="4位验证码" maxlength="4" data-k="code" bindinput="input" />
+    <button class="code-btn" size="mini" disabled="{{cooldown>0}}" bindtap="sendCode">
+      {{cooldown>0 ? cooldown + 's' : '获取验证码'}}
+    </button>
+  </view>
+  <view class="pwd-row">
+    <input class="pwd-input" type="text" password="{{!showNewPassword}}" placeholder="新密码（8-24位，含字母和数字）" data-k="newPassword" bindinput="input" />
+    <text class="eye" data-k="showNewPassword" bindtap="togglePwd">{{showNewPassword ? '👀' : '🙈'}}</text>
+  </view>
+  <button class="btn" type="primary" bindtap="submit">重置密码</button>
+</view>

@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/browse/browse",
+    "pages/match/match",
+    "pages/match/detail",
+    "pages/message/message",
+    "pages/message/chat",
+    "pages/mine/mine",
+    "pages/mine/items",
+    "pages/mine/profile/profile",
+    "pages/mine/password/password",
+    "pages/mine/feedback/feedback",
+    "pages/mine/settings/settings",
+    "pages/login/login",
+    "pages/login/forgot/forgot",
+    "pages/login/register/register",
+    "pages/login/wx-profile/wx-profile",
+    "pages/publish/publish",
+    "pages/detail/detail",
+    "pages/announce/announce"
+  ],
+  "window": {
+    "navigationBarTitleText": "众里寻它",
+    "navigationBarBackgroundColor": "#1677ff",
+    "navigationBarTextStyle": "white"
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "用于语音转文字输入聊天内容"
+    }
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/match/match",
+        "text": "匹配"
+      },
+      {
+        "pagePath": "pages/message/message",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

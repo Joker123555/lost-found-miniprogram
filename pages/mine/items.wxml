@@ -1,0 +1,47 @@
+<view class="page">
+  <block wx:if="{{!navLoading}}">
+    <view class="search-row">
+      <input
+        class="search-input"
+        placeholder="搜索"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+        bindconfirm="doSearch"
+      />
+      <button class="search-btn" bindtap="doSearch">搜索</button>
+    </view>
+
+    <block wx:for="{{list}}" wx:key="id">
+      <view class="item-card">
+        <image wx:if="{{item.coverUrl}}" class="thumb" src="{{item.coverUrl}}" mode="aspectFill" />
+        <view wx:else class="thumb thumb-ph" />
+        <view class="item-body">
+          <view class="item-head">
+            <text class="item-title">{{item.title}}</text>
+            <text class="item-status">{{item.statusText}}</text>
+          </view>
+          <view class="item-meta" wx:if="{{itemType===1}}">拾得时间：{{item.happenedAt}}</view>
+          <view class="item-meta" wx:if="{{itemType===1}}">拾得地点：{{item.location}}</view>
+          <view class="item-meta" wx:if="{{itemType===0}}">丢失时间：{{item.happenedAt}}</view>
+          <view class="item-meta" wx:if="{{itemType===0}}">丢失地点：{{item.location}}</view>
+          <view class="item-actions">
+            <button class="btn-edit" size="mini" catchtap="edit" data-id="{{item.id}}">编辑</button>
+            <button class="btn-detail" size="mini" catchtap="goDetail" data-id="{{item.id}}">详情</button>
+          </view>
+        </view>
+      </view>
+      <view class="divider" wx:if="{{index < list.length - 1}}" />
+    </block>
+
+    <view wx:if="{{!list.length && !loading}}" class="empty">暂无数据</view>
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+  </block>
+
+  <view wx:if="{{navLoading}}" class="page-loading-mask" catchtouchmove="absorbTouchMove">
+    <view class="page-loading-inner">
+      <view class="page-loading-spin"></view>
+      <text class="page-loading-text">加载中</text>
+    </view>
+  </view>
+</view>

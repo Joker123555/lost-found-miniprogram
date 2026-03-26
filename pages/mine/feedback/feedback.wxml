@@ -1,0 +1,5 @@
+<view class="page">
+  <textarea class="area" placeholder="请描述问题或建议" data-k="content" bindinput="input" maxlength="500" />
+  <input class="card" placeholder="联系方式（选填）" data-k="contact" bindinput="input" />
+  <button type="primary" bindtap="submit">提交</button>
+</view>

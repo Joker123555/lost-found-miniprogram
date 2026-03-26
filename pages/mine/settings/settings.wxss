@@ -1,0 +1,35 @@
+.page {
+  padding: 24rpx;
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+.row {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.muted {
+  color: #909399;
+  font-size: 28rpx;
+}
+
+.btn {
+  border-radius: 44rpx;
+  margin-top: 24rpx;
+}
+
+.cache-btn {
+  background: #07c160;
+  color: #fff;
+}
+
+.logout-btn {
+  background: #fff;
+  color: #f56c6c;
+}
